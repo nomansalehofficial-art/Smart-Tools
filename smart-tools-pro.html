@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tools Pro - Advanced Calculator Suite</title>
+    <meta name="description" content="Smart Tools Pro - Advanced calculators including Age, BMI, Zakat, GST, EMI, Profit Calculator and more with History, Dark Mode, and Favorites.">
+    <meta name="keywords" content="calculator, age calculator, BMI calculator, zakat, percentage, GST, EMI, profit calculator, online tools">
+    
+    <style>
+        /* ===================== Root Variables ===================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-navy: #001f3f;
+            --secondary-navy: #003d7a;
+            --accent-blue: #0066cc;
+            --light-blue: #e8f1ff;
+            --white: #ffffff;
+            --light-gray: #f5f7fa;
+            --medium-gray: #d1d5db;
+            --dark-gray: #374151;
+            --success-green: #10b981;
+            --warning-orange: #f97316;
+            --danger-red: #ef4444;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border-radius: 12px;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode {
+            --primary-navy: #0f172a;
+            --secondary-navy: #1e293b;
+            --light-blue: #1e3a8a;
+            --white: #1f2937;
+            --light-gray: #111827;
+            --medium-gray: #374151;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+        }
+
+        /* ===================== Typography ===================== */
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            color: var(--text-primary);
+            background-color: var(--light-gray);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: var(--transition);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--primary-navy);
+        }
+
+        body.dark-mode h1, body.dark-mode h2, body.dark-mode h3, body.dark-mode h4, body.dark-mode h5, body.dark-mode h6 {
+            color: var(--white);
+        }
+
+        h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        h2 { font-size: 2rem; margin-bottom: 1.5rem; }
+        h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        h4 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ===================== Layout ===================== */
+        html, body {
+            height: 100%;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        .max-w-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            width: 100%;
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        /* ===================== Navbar ===================== */
+        nav {
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDownNav 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideDownNav {
+            from {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-navy) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: var(--transition);
+        }
+
+        .navbar-brand:hover {
+            transform: translateX(4px);
+        }
+
+        .navbar-brand-icon {
+            width: 2rem;
+            height: 2rem;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--primary-navy) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--white);
+            font-size: 1.25rem;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--primary-navy));
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-blue);
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-blue);
+            color: var(--white);
+            transform: rotate(20deg);
+        }
+
+        .history-btn, .favorites-btn {
+            padding: 0.5rem 1rem;
+            background: var(--light-blue);
+            border: 2px solid var(--accent-blue);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--accent-blue);
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .history-btn:hover, .favorites-btn:hover {
+            background: var(--accent-blue);
+            color: var(--white);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 0.4rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .nav-toggle span {
+            width: 1.5rem;
+            height: 2px;
+            background: var(--primary-navy);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* ===================== Hero Section ===================== */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-navy) 100%);
+            color: var(--white);
+            padding: 4rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-size: 3rem;
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-navy));
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 102, 204, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary-navy);
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-gray);
+            transform: translateY(-2px);
+        }
+
+        /* ===================== Tools Section ===================== */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .tool-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            animation-fill-mode: both;
+            position: relative;
+        }
+
+        .tool-card:nth-child(1) { animation-delay: 0.1s; }
+        .tool-card:nth-child(2) { animation-delay: 0.2s; }
+        .tool-card:nth-child(3) { animation-delay: 0.3s; }
+        .tool-card:nth-child(4) { animation-delay: 0.4s; }
+        .tool-card:nth-child(5) { animation-delay: 0.5s; }
+        .tool-card:nth-child(6) { animation-delay: 0.6s; }
+        .tool-card:nth-child(7) { animation-delay: 0.7s; }
+        .tool-card:nth-child(8) { animation-delay: 0.8s; }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-top: 3px solid var(--accent-blue);
+        }
+
+        .tool-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .tool-title-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .tool-icon {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-navy));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--white);
+            flex-shrink: 0;
+        }
+
+        .tool-title {
+            font-size: 1.5rem;
+            color: var(--primary-navy);
+            margin: 0;
+        }
+
+        .tool-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .tool-action-btn {
+            width: 2rem;
+            height: 2rem;
+            background: var(--light-blue);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tool-action-btn:hover {
+            background: var(--accent-blue);
+            color: var(--white);
+            transform: scale(1.1);
+        }
+
+        .tool-action-btn.favorited {
+            background: var(--warning-orange);
+            color: var(--white);
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: inherit;
+            background: var(--white);
+            color: var(--text-primary);
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group select {
+            background: var(--secondary-navy);
+            color: var(--white);
+            border-color: var(--dark-gray);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-calculate {
+            width: 100%;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--primary-navy) 100%);
+            color: var(--white);
+            padding: 0.875rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 0.5rem;
+        }
+
+        .btn-calculate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 102, 204, 0.4);
+        }
+
+        .btn-calculate:active {
+            transform: translateY(0);
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, var(--light-blue) 0%, rgba(0, 102, 204, 0.05) 100%);
+            border: 2px solid var(--accent-blue);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        body.dark-mode .result-box {
+            background: rgba(0, 102, 204, 0.15);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin: 0;
+        }
+
+        .result-unit {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .copy-result-btn {
+            background: var(--success-green);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.85rem;
+        }
+
+        .copy-result-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* ===================== Toast Notifications ===================== */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--success-green);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            animation: slideInRight 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2000;
+            max-width: 300px;
+            word-wrap: break-word;
+        }
+
+        .toast.error {
+            background: var(--danger-red);
+        }
+
+        .toast.warning {
+            background: var(--warning-orange);
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+        }
+
+        .toast.remove {
+            animation: slideOutRight 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* ===================== Modals ===================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1500;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode .modal-content {
+            background: var(--secondary-navy);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--accent-blue);
+            transform: scale(1.2);
+        }
+
+        .history-item, .favorite-item {
+            background: var(--light-gray);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .history-item,
+        body.dark-mode .favorite-item {
+            background: var(--primary-navy);
+        }
+
+        .history-item:hover, .favorite-item:hover {
+            background: var(--light-blue);
+        }
+
+        .history-item-content {
+            flex: 1;
+        }
+
+        .history-item-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .history-item-time {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .history-item-result {
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        .delete-history-btn {
+            background: var(--danger-red);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.8rem;
+            margin-left: 0.5rem;
+        }
+
+        .delete-history-btn:hover {
+            opacity: 0.8;
+            transform: scale(1.1);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* ===================== SEO Explanation ===================== */
+        .tool-explanation {
+            background: var(--light-gray);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body.dark-mode .tool-explanation {
+            background: var(--primary-navy);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .tool-explanation h4 {
+            color: var(--primary-navy);
+            margin-top: 0;
+        }
+
+        body.dark-mode .tool-explanation h4 {
+            color: var(--white);
+        }
+
+        .tool-explanation ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tool-explanation li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .tool-explanation li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        /* ===================== Footer ===================== */
+        footer {
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: 3rem 1.5rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .footer-section a {
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-blue);
+            transform: translateX(4px);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+
+        .contact-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            word-break: break-all;
+            transition: var(--transition);
+        }
+
+        .contact-link:hover {
+            color: var(--accent-blue);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: bold;
+        }
+
+        .social-link:hover {
+            background: var(--white);
+            color: var(--primary-navy);
+            transform: translateY(-3px);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 2rem 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        /* ===================== Responsive Design ===================== */
+        @media (max-width: 768px) {
+            .nav-center {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0.5rem;
+                background: var(--white);
+                padding: 1rem;
+                box-shadow: var(--shadow-lg);
+                z-index: 999;
+            }
+
+            .nav-center.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .nav-right {
+                position: absolute;
+                right: 1rem;
+                bottom: 1.5rem;
+                gap: 0.5rem;
+            }
+
+            .theme-toggle {
+                width: 2rem;
+                height: 2rem;
+                font-size: 1rem;
+            }
+
+            .history-btn, .favorites-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            h1 { font-size: 2rem; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tool-card {
+                padding: 1.5rem;
+            }
+
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .hero {
+                padding: 2rem 1.5rem;
+            }
+
+            .section {
+                padding: 2rem 0;
+            }
+
+            .toast {
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+                max-width: none;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            html { font-size: 14px; }
+
+            h1 { font-size: 1.75rem; }
+            h2 { font-size: 1.5rem; }
+            .hero h1 { font-size: 1.5rem; }
+
+            .navbar {
+                padding: 1rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.25rem;
+            }
+
+            .tool-card {
+                padding: 1.25rem;
+            }
+
+            .tool-icon {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1.25rem;
+            }
+
+            .result-value {
+                font-size: 1.75rem;
+            }
+
+            .max-w-container {
+                padding: 0 1rem;
+            }
+
+            .form-group input,
+            .form-group select {
+                padding: 0.65rem 0.75rem;
+                font-size: 16px;
+            }
+        }
+
+        /* ===================== Accessibility ===================== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navbar -->
+        <nav>
+            <div class="max-w-container">
+                <div class="navbar">
+                    <a href="#home" class="navbar-brand">
+                        <div class="navbar-brand-icon">⚙️</div>
+                        <span>Smart Tools Pro</span>
+                    </a>
+                    
+                    <ul class="nav-center" id="navCenter">
+                        <li><a href="#home" class="nav-link">Home</a></li>
+                        <li><a href="#tools" class="nav-link">Tools</a></li>
+                        <li><a href="#contact" class="nav-link">Contact</a></li>
+                    </ul>
+
+                    <div class="nav-right">
+                        <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">🌙</button>
+                        <button class="history-btn" id="historyBtn" title="View History">📜</button>
+                        <button class="favorites-btn" id="favoritesBtn" title="View Favorites">⭐</button>
+                        <button class="nav-toggle" id="navToggle">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Hero Section -->
+            <section class="hero" id="home">
+                <div class="max-w-container">
+                    <div class="hero-content">
+                        <h1>Smart Tools Pro</h1>
+                        <p>Advanced collection of 8 professional utility calculators with History, Favorites, and Dark Mode. Fast, accurate, and completely free!</p>
+                        <div class="hero-cta">
+                            <button class="btn btn-primary" onclick="scrollToTools()">Explore Tools</button>
+                            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tools Section -->
+            <section class="section" id="tools">
+                <div class="max-w-container">
+                    <h2 style="text-align: center; margin-bottom: 3rem;">Professional Tools Suite</h2>
+                    
+                    <div class="tools-grid">
+                        <!-- Tool 1: Age Calculator -->
+                        <div class="tool-card" data-tool-id="age-calculator">
+                            <div class="tool-header">
+                                <div class="tool-title-group">
+                                    <div class="tool-icon">🎂</div>
+                                    <h3 class="tool-title">Age Calculator</h3>
+                                </div>
+                                <div class="tool-actions">
+                                    <button class="tool-action-btn copy-btn" data-tool="age-calculator" title="Copy Result">📋</button>
+                                    <button class="tool-action-btn favorite-btn" data-tool="age-calculator" title="Add to Favorites">☆</button>
+                                </div>
+                            </div>
+
+                            <form id="ageForm" class="calculator-form">
+                                <div class="form-group">
+                                    <label for="birthDate">Birth Date</label>
+                                    <input type="date" id="birthDate" required>
+                                </div>
+                                <button type="submit" class="btn-calculate">Calculate Age</button>
+                            </form>
+
+                            <div id="ageResult"></div>
+
+                            <div class="tool-explanation">
+                                <h4>About Age Calculator</h4>
+                                <p>Calculate your exact age in years, months, and days. Get instant birthday countdowns and total days lived.</p>
+                                <ul>
+                                    <li>Precise age in years, months, days</li>
+                                    <li>Days until next birthday</li>
+                                    <li>Total days lived counter</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tool 2: BMI Calculator -->
+                        <div class="tool-card" data-tool-id="bmi-calculator">
+                            <div class="tool-header">
+                                <div class="tool-title-group">
+                                    <div class="tool-icon">⚖️</div>
+                                    <h3 class="tool-title">BMI Calculator</h3>
+                                </div>
+                                <div class="tool-actions">
+                                    <button class="tool-action-btn copy-btn" data-tool="bmi-calculator" title="Copy Result">📋</button>
+                                    <button class="tool-action-btn favorite-btn" data-tool="bmi-calculator" title="Add to Favorites">☆</button>
+                                </div>
+                            </div>
+
+                            <form id="bmiForm" class="calculator-form">
+                                <div class="form-group">
+                                    <label for="bmiUnit">Unit System</label>
+                                    <select id="bmiUnit">
+                                        <option value="metric">Metric (kg, cm)</option>
+                                        <option value="imperial">Imperial (lbs, inches)</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <div class="form-group">
+                                        <label for="weight">Weight (<span id="weightUnit">kg</span>)</label>
+                                        <input type="number" id="weight" placeholder="Enter weight" step="0.1" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="height">Height (<span id="heightUnit">cm</span>)</label>
+                                        <input type="number" id="height" placeholder="Enter height" step="0.1" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-calculate">Calculate BMI</button>
+                            </form>
+
+                            <div id="bmiResult"></div>
+
+                            <div class="tool-explanation">
+                                <h4>About BMI Calculator</h4>
+                                <p>Body Mass Index assessment based on height and weight. Health categories and recommendations included.</p>
+                                <ul>
+                                    <li>Metric & Imperial support</li>
+                                    <li>Health category classification</li>
+                                    <li>Personalized recommendations</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tool 3: Zakat Calculator -->
+                        <div class="tool-card" data-tool-id="zakat-calculator">
+                            <div class="tool-header">
+                                <div class="tool-title-group">
+                                    <div class="tool-icon">🕌</div>
+                                    <h3 class="tool-title">Zakat Calculator</h3>
+                                </div>
+                                <div class="tool-actions">
+                                    <button class="tool-action-btn copy-btn" data-tool="zakat-calculator" title="Copy Result">📋</button>
+                                    <button class="tool-action-btn favorite-btn" data-tool="zakat-calculator" title="Add to Favorites">☆</button>
+                                </div>
+                            </div>
+
+                            <form id="zakatForm" class="calculator-form">
+                                <div class="form-group">
+                                    <label for="zakatWealth">Total Wealth (PKR)</label>
+                                    <input type="number" id="zakatWealth" placeholder="Enter total wealth" step="100" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="zakatThreshold">Nisab Value (PKR)</label>
+                                    <input type="number" id="zakatThreshold" placeholder="Enter nisab value" step="100" value="741000">
+                                    <small style="color: var(--text-secondary); margin-top: 0.25rem; display: block;">Current Nisab (2024): PKR 741,000</small>
+                                </div>
+                                <button type="submit" class="btn-calculate">Calculate Zakat</button>
+                            </form>
+
+                            <div id="zakatResult"></div>
+
+                            <div class="tool-explanation">
+                                <h4>About Zakat Calculator</h4>
+                                <p>Calculate your 2.5% zakat obligation based on total wealth and Nisab threshold.</p>
+                                <ul>
+                                    <li>2.5% zakat on eligible wealth</li>
+                                    <li>Nisab threshold comparison</li>
+                                    <li>Updated market values</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tool 4: Percentage Calculator -->
+                        <div class="tool-card" data-tool-id="percentage-calculator">
+                            <div class="tool-header">
+                                <div class="tool-title-group">
+                                    <div class="tool-icon">📊</div>
+                                    <h3 class="tool-title">Percentage Calculator</h3>
+                                </div>
+                                <div class="tool-actions">
+                                    <button class="tool-action-btn copy-btn" data-tool="percentage-calculator" title="Copy Result">📋</button>
+                                    <button class="tool-action-btn favorite-btn" data-tool="percentage-calculator" title="Add to Favorites">☆</button>
+                                </div>
+                            </div>
+
+                            <form id="percentageForm" class="calculator-form">
+                                <div class="form-group">
+                                    <label for="percentageType">Calculation Type</label>
+                                    <select id="percentageType">
+                                        <option value="findPercent">Find X% of Y</option>
+                                        <option value="findNumber">Find Y (X% of Y = Z)</option>
+                                        <option value="percentageChange">Percentage Change</option>
+                                    </select>
+                                </div>
+                                <div id="percentageInputs">
+                                    <div class="input-group">
+                                        <div class="form-group">
+                                            <label for="percentValue">Percentage (%)</label>
+                                            <input type="number" id="percentValue" placeholder="Enter percentage" step="0.01" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="totalValue">Total Value</label>
+                                            <input type="number" id="totalValue" placeholder="Enter total" step="0.01" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-calculate">Calculate</button>
+                            </form>
+
+                            <div id="percentageResult"></div>
+
+                            <div class="tool-explanation">
+                                <h4>About Percentage Calculator</h4>
+                                <p>Versatile percentage calculator with multiple modes for different calculation types.</p>
+                                <ul>
+                                    <li>Find percentage of numbers</li>
+                                    <li>Reverse percentage calculation</li>
+                                    <li>Percentage change calculator</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tool 5: GST/Tax Calculator -->
+                        <div class="tool-card" data-tool-id="gst-calculator">
+                            <div class="tool-header">
+                                <div class="tool-title-group">
+                                    <div class="tool-icon">💰</div>
+                                    <h3 class="tool-title">GST/Tax Calculator</h3>
+                                </div>
+                                <div class="tool-actions">
+                                    <button class="tool-action-btn copy-btn" data-tool="gst-calculator" title="Copy Result">📋</button>
+                                    <button class="tool-action-btn favorite-btn" data-tool="gst-calculator" title="Add to Favorites">☆</button>
+                                </div>
+                            </div>
+
+                            <form id="gstForm" class="calculator-form">
+                                <div class="form-group">
+                                    <label for="gstMode">Calculation Mode</label>
+                                    <select id="gstMode">
+                                        <option value="addGst">Add GST to Price</option>
+                                        <option value="removeGst">Remove GST from Price</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <div class="form-group">
+                                        <label for="basePrice">Base Price (PKR)</label>
+                                        <input type="number" id="basePrice" placeholder="Enter price" step="0.01" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="gstRate">GST Rate (%)</label>
+                                        <input type="number" id="gstRate" placeholder="Enter rate" step="0.01" value="17">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-calculate">Calculate</button>
+                            </form>
+
+                            <div id="gstResult"></div>
+
+                            <div class="tool-explanation">
+                                <h4>About GST/Tax Calculator</h4>
+                                <p>Calculate GST/tax on products with add and remove modes for complete tax management.</p>
+                                <ul>
+                                    <li>Add GST to base price</li>
+                                    <li>Remove GST from final price</li>
+                                    <li>Custom tax rate support</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tool 6: EMI Calculator -->
+                        <div class="tool-card" data-tool-id="emi-calculator">
+                            <div class="tool-header">
+                                <div class="tool-title-group">
+                                    <div class="tool-icon">📈</div>
+                                    <h3 class="tool-title">EMI Calculator</h3>
+                                </div>
+                                <div class="tool-actions">
+                                    <button class="tool-action-btn copy-btn" data-tool="emi-calculator" title="Copy Result">📋</button>
+                                    <button class="tool-action-btn favorite-btn" data-tool="emi-calculator" title="Add to Favorites">☆</button>
+                                </div>
+                            </div>
+
+                            <form id="emiForm" class="calculator-form">
+                                <div class="input-group">
+                                    <div class="form-group">
+                                        <label for="loanAmount">Loan Amount (PKR)</label>
+                                        <input type="number" id="loanAmount" placeholder="Enter amount" step="1000" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="interestRate">Annual Interest Rate (%)</label>
+                                        <input type="number" id="interestRate" placeholder="Enter rate" step="0.01" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="loanTerm">Loan Term (Months)</label>
+                                    <input type="number" id="loanTerm" placeholder="Enter months" step="1" required>
+                                </div>
+                                <button type="submit" class="btn-calculate">Calculate EMI</button>
+                            </form>
+
+                            <div id="emiResult"></div>
+
+                            <div class="tool-explanation">
+                                <h4>About EMI Calculator</h4>
+                                <p>Calculate monthly EMI for loans. Perfect for car, home, and personal loans.</p>
+                                <ul>
+                                    <li>Monthly installment calculation</li>
+                                    <li>Total interest breakdown</li>
+                                    <li>Amortization schedule ready</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tool 7: Profit/Markup Calculator -->
+                        <div class="tool-card" data-tool-id="profit-calculator">
+                            <div class="tool-header">
+                                <div class="tool-title-group">
+                                    <div class="tool-icon">💸</div>
+                                    <h3 class="tool-title">Profit/Markup Calculator</h3>
+                                </div>
+                                <div class="tool-actions">
+                                    <button class="tool-action-btn copy-btn" data-tool="profit-calculator" title="Copy Result">📋</button>
+                                    <button class="tool-action-btn favorite-btn" data-tool="profit-calculator" title="Add to Favorites">☆</button>
+                                </div>
+                            </div>
+
+                            <form id="profitForm" class="calculator-form">
+                                <div class="input-group">
+                                    <div class="form-group">
+                                        <label for="costPrice">Cost Price (PKR)</label>
+                                        <input type="number" id="costPrice" placeholder="Enter cost" step="0.01" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="sellingPrice">Selling Price (PKR)</label>
+                                        <input type="number" id="sellingPrice" placeholder="Enter price" step="0.01" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-calculate">Calculate Profit</button>
+                            </form>
+
+                            <div id="profitResult"></div>
+
+                            <div class="tool-explanation">
+                                <h4>About Profit/Markup Calculator</h4>
+                                <p>Calculate profit, loss, and markup percentage for business transactions.</p>
+                                <ul>
+                                    <li>Profit/Loss calculation</li>
+                                    <li>Profit percentage</li>
+                                    <li>Markup calculation</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Tool 8: Time Calculator -->
+                        <div class="tool-card" data-tool-id="time-calculator">
+                            <div class="tool-header">
+                                <div class="tool-title-group">
+                                    <div class="tool-icon">⏱️</div>
+                                    <h3 class="tool-title">Time Calculator</h3>
+                                </div>
+                                <div class="tool-actions">
+                                    <button class="tool-action-btn copy-btn" data-tool="time-calculator" title="Copy Result">📋</button>
+                                    <button class="tool-action-btn favorite-btn" data-tool="time-calculator" title="Add to Favorites">☆</button>
+                                </div>
+                            </div>
+
+                            <form id="timeForm" class="calculator-form">
+                                <div class="form-group">
+                                    <label for="timeMode">Operation</label>
+                                    <select id="timeMode">
+                                        <option value="add">Add Time</option>
+                                        <option value="subtract">Subtract Time</option>
+                                        <option value="difference">Time Difference</option>
+                                    </select>
+                                </div>
+                                <div id="timeInputs">
+                                    <div class="input-group">
+                                        <div class="form-group">
+                                            <label for="hours1">Hours</label>
+                                            <input type="number" id="hours1" placeholder="0" min="0" step="1" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="minutes1">Minutes</label>
+                                            <input type="number" id="minutes1" placeholder="0" min="0" max="59" step="1" required>
+                                        </div>
+                                    </div>
+                                    <div class="input-group">
+                                        <div class="form-group">
+                                            <label for="hours2">Hours</label>
+                                            <input type="number" id="hours2" placeholder="0" min="0" step="1" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="minutes2">Minutes</label>
+                                            <input type="number" id="minutes2" placeholder="0" min="0" max="59" step="1" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-calculate">Calculate</button>
+                            </form>
+
+                            <div id="timeResult"></div>
+
+                            <div class="tool-explanation">
+                                <h4>About Time Calculator</h4>
+                                <p>Add, subtract, and find time differences between hours and minutes.</p>
+                                <ul>
+                                    <li>Add time durations</li>
+                                    <li>Subtract time values</li>
+                                    <li>Calculate time differences</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer id="contact">
+            <div class="max-w-container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>Smart Tools Pro</h4>
+                        <p>Advanced calculator suite with 8 professional tools, dark mode, history tracking, and favorites feature.</p>
+                    </div>
+
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <p><a href="#home">Home</a></p>
+                        <p><a href="#tools">Tools</a></p>
+                        <p><a href="#contact">Contact Us</a></p>
+                    </div>
+
+                    <div class="footer-section">
+                        <h4>Contact Us</h4>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div>
+                                <p style="margin: 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">Email</p>
+                                <a href="mailto:nomansalehofficial@gmail.com" class="contact-link">nomansalehofficial@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div>
+                                <p style="margin: 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);">WhatsApp</p>
+                                <a href="https://wa.me/923019374170" class="contact-link">+92 301 9374170</a>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="mailto:nomansalehofficial@gmail.com" class="social-link" title="Email">✉️</a>
+                            <a href="https://wa.me/923019374170" class="social-link" title="WhatsApp">💬</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-divider"></div>
+
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Smart Tools Pro. All rights reserved.</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.85rem;">Privacy-focused • No data collection • 100% Free</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal" id="historyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Calculation History</h2>
+                <button class="modal-close" onclick="closeModal('historyModal')">✕</button>
+            </div>
+            <div id="historyList">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📜</div>
+                    <p>No calculations yet. Start using the tools!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div class="modal" id="favoritesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Favorite Tools</h2>
+                <button class="modal-close" onclick="closeModal('favoritesModal')">✕</button>
+            </div>
+            <div id="favoritesList">
+                <div class="empty-state">
+                    <div class="empty-state-icon">⭐</div>
+                    <p>No favorites yet. Star your favorite tools!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // ===================== Global State =====================
+        const appState = {
+            darkMode: localStorage.getItem('darkMode') === 'true',
+            history: JSON.parse(localStorage.getItem('calculationHistory')) || [],
+            favorites: JSON.parse(localStorage.getItem('favorites')) || [],
+            lastResult: null,
+            lastResultTool: null
+        };
+
+        // Initialize dark mode
+        if (appState.darkMode) {
+            document.body.classList.add('dark-mode');
+            updateThemeButton();
+        }
+
+        // ===================== Theme Toggle =====================
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            appState.darkMode = !appState.darkMode;
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('darkMode', appState.darkMode);
+            updateThemeButton();
+            showToast('Theme changed!', 'success');
+        });
+
+        function updateThemeButton() {
+            const btn = document.getElementById('themeToggle');
+            btn.textContent = appState.darkMode ? '☀️' : '🌙';
+        }
+
+        // ===================== Navigation Toggle =====================
+        const navToggle = document.getElementById('navToggle');
+        const navCenter = document.getElementById('navCenter');
+
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navCenter.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navCenter.classList.remove('active');
+            });
+        });
+
+        // ===================== Toast Notifications =====================
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('remove');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // ===================== History Management =====================
+        function addToHistory(toolName, result) {
+            const entry = {
+                tool: toolName,
+                result: result,
+                timestamp: new Date().toLocaleString(),
+                id: Date.now()
+            };
+
+            appState.history.unshift(entry);
+            if (appState.history.length > 20) appState.history.pop();
+            localStorage.setItem('calculationHistory', JSON.stringify(appState.history));
+
+            appState.lastResult = result;
+            appState.lastResultTool = toolName;
+        }
+
+        function renderHistory() {
+            const historyList = document.getElementById('historyList');
+            if (appState.history.length === 0) {
+                historyList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📜</div>
+                        <p>No calculations yet. Start using the tools!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            historyList.innerHTML = appState.history.map(item => `
+                <div class="history-item">
+                    <div class="history-item-content">
+                        <div class="history-item-title">${item.tool}</div>
+                        <div class="history-item-time">${item.timestamp}</div>
+                        <div class="history-item-result">${item.result}</div>
+                    </div>
+                    <button class="delete-history-btn" onclick="deleteFromHistory(${item.id})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteFromHistory(id) {
+            appState.history = appState.history.filter(item => item.id !== id);
+            localStorage.setItem('calculationHistory', JSON.stringify(appState.history));
+            renderHistory();
+        }
+
+        document.getElementById('historyBtn').addEventListener('click', () => {
+            renderHistory();
+            document.getElementById('historyModal').classList.add('active');
+        });
+
+        // ===================== Favorites Management =====================
+        function toggleFavorite(toolName) {
+            const index = appState.favorites.indexOf(toolName);
+            if (index === -1) {
+                appState.favorites.push(toolName);
+                showToast(`${toolName} added to favorites!`);
+            } else {
+                appState.favorites.splice(index, 1);
+                showToast(`${toolName} removed from favorites!`);
+            }
+            localStorage.setItem('favorites', JSON.stringify(appState.favorites));
+            updateFavoriteButtons();
+        }
+
+        function updateFavoriteButtons() {
+            document.querySelectorAll('.favorite-btn').forEach(btn => {
+                const tool = btn.dataset.tool;
+                if (appState.favorites.includes(tool)) {
+                    btn.classList.add('favorited');
+                    btn.textContent = '★';
+                } else {
+                    btn.classList.remove('favorited');
+                    btn.textContent = '☆';
+                }
+            });
+        }
+
+        function renderFavorites() {
+            const favoritesList = document.getElementById('favoritesList');
+            if (appState.favorites.length === 0) {
+                favoritesList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">⭐</div>
+                        <p>No favorites yet. Star your favorite tools!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            favoritesList.innerHTML = appState.favorites.map(tool => `
+                <div class="favorite-item">
+                    <div class="history-item-content">
+                        <div class="history-item-title">${tool}</div>
+                    </div>
+                    <button class="delete-history-btn" onclick="toggleFavorite('${tool}'); renderFavorites();">Remove</button>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('favoritesBtn').addEventListener('click', () => {
+            renderFavorites();
+            document.getElementById('favoritesModal').classList.add('active');
+        });
+
+        updateFavoriteButtons();
+
+        // ===================== Modal Management =====================
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal(modal.id);
+            });
+        });
+
+        // ===================== Copy Result Function =====================
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (appState.lastResult) {
+                    navigator.clipboard.writeText(appState.lastResult);
+                    showToast('Result copied to clipboard!');
+                } else {
+                    showToast('No result to copy', 'warning');
+                }
+            });
+        });
+
+        document.querySelectorAll('.favorite-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tool = btn.dataset.tool;
+                toggleFavorite(tool);
+            });
+        });
+
+        // ===================== Scroll to Tools =====================
+        function scrollToTools() {
+            document.getElementById('tools').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===================== Age Calculator =====================
+        document.getElementById('ageForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const birthDate = new Date(document.getElementById('birthDate').value);
+            const today = new Date();
+
+            if (birthDate > today) {
+                showToast('Birth date cannot be in the future', 'error');
+                return;
+            }
+
+            let years = today.getFullYear() - birthDate.getFullYear();
+            let months = today.getMonth() - birthDate.getMonth();
+            let days = today.getDate() - birthDate.getDate();
+
+            if (days < 0) {
+                months--;
+                const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+                days += lastMonth.getDate();
+            }
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            const nextBirthday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+            if (nextBirthday < today) nextBirthday.setFullYear(nextBirthday.getFullYear() + 1);
+
+            const daysUntilBirthday = Math.ceil((nextBirthday - today) / (1000 * 60 * 60 * 24));
+            const totalDays = Math.floor((today - birthDate) / (1000 * 60 * 60 * 24));
+            const result = `${years} years, ${months} months, ${days} days`;
+
+            addToHistory('Age Calculator', result);
+
+            document.getElementById('ageResult').innerHTML = `
+                <div class="result-box">
+                    <div class="result-label">Your Age</div>
+                    <div class="result-value">${years}</div>
+                    <div class="result-unit">${months} months and ${days} days</div>
+                    <div class="result-unit" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(0, 102, 204, 0.3);">
+                        Total Days: <strong>${totalDays.toLocaleString()}</strong> | Next Birthday: <strong>${daysUntilBirthday} days</strong>
+                    </div>
+                    <button class="copy-result-btn" onclick="copyToClipboard('${result}')">Copy Result</button>
+                </div>
+            `;
+        });
+
+        // ===================== BMI Calculator =====================
+        document.getElementById('bmiUnit').addEventListener('change', function() {
+            document.getElementById('weightUnit').textContent = this.value === 'metric' ? 'kg' : 'lbs';
+            document.getElementById('heightUnit').textContent = this.value === 'metric' ? 'cm' : 'inches';
+        });
+
+        document.getElementById('bmiForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const unit = document.getElementById('bmiUnit').value;
+
+            if (weight <= 0 || height <= 0) {
+                showToast('Please enter valid positive numbers', 'error');
+                return;
+            }
+
+            let bmi = unit === 'metric' ? weight / ((height / 100) ** 2) : (weight / (height ** 2)) * 703;
+            
+            let category = '', categoryClass = '';
+            if (bmi < 18.5) { category = 'Underweight'; categoryClass = 'bmi-underweight'; }
+            else if (bmi < 25) { category = 'Normal Weight'; categoryClass = 'bmi-normal'; }
+            else if (bmi < 30) { category = 'Overweight'; categoryClass = 'bmi-overweight'; }
+            else { category = 'Obese'; categoryClass = 'bmi-obese'; }
+
+            const result = `BMI: ${bmi.toFixed(1)} (${category})`;
+            addToHistory('BMI Calculator', result);
+
+            document.getElementById('bmiResult').innerHTML = `
+                <div class="result-box">
+                    <div class="result-label">Your BMI</div>
+                    <div class="result-value">${bmi.toFixed(1)}</div>
+                    <div class="result-unit">Category: <strong>${category}</strong></div>
+                    <button class="copy-result-btn" onclick="copyToClipboard('${result}')">Copy Result</button>
+                </div>
+            `;
+        });
+
+        // ===================== Zakat Calculator =====================
+        document.getElementById('zakatForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const wealth = parseFloat(document.getElementById('zakatWealth').value);
+            const nisab = parseFloat(document.getElementById('zakatThreshold').value);
+
+            if (wealth < 0 || nisab < 0) {
+                showToast('Please enter valid amounts', 'error');
+                return;
+            }
+
+            let zakatAmount = wealth >= nisab ? (wealth * 2.5) / 100 : 0;
+            const result = `Zakat: PKR ${zakatAmount.toFixed(2)}`;
+            addToHistory('Zakat Calculator', result);
+
+            const html = wealth >= nisab
+                ? `
+                    <div class="result-box">
+                        <div class="result-label">Your Zakat Obligation</div>
+                        <div class="result-value" style="color: var(--success-green);">PKR ${zakatAmount.toFixed(2)}</div>
+                        <div class="result-unit">Based on 2.5% of your wealth</div>
+                        <button class="copy-result-btn" onclick="copyToClipboard('${result}')">Copy Result</button>
+                    </div>
+                `
+                : `
+                    <div class="result-box">
+                        <div class="result-label">Zakat Status</div>
+                        <div class="result-value" style="font-size: 1.25rem; color: var(--accent-blue);">Not Applicable</div>
+                        <div class="result-unit">Wealth is below Nisab threshold</div>
+                        <button class="copy-result-btn" onclick="copyToClipboard('Zakat not applicable')">Copy Result</button>
+                    </div>
+                `;
+
+            document.getElementById('zakatResult').innerHTML = html;
+        });
+
+        // ===================== Percentage Calculator =====================
+        document.getElementById('percentageType').addEventListener('change', function() {
+            const mode = this.value;
+            let html = '';
+            if (mode === 'findPercent') {
+                html = `
+                    <div class="input-group">
+                        <div class="form-group">
+                            <label for="percentValue">Percentage (%)</label>
+                            <input type="number" id="percentValue" placeholder="Enter percentage" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="totalValue">Total Value</label>
+                            <input type="number" id="totalValue" placeholder="Enter total" step="0.01" required>
+                        </div>
+                    </div>
+                `;
+            } else if (mode === 'findNumber') {
+                html = `
+                    <div class="input-group">
+                        <div class="form-group">
+                            <label for="percentValue">Percentage (%)</label>
+                            <input type="number" id="percentValue" placeholder="Enter percentage" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="totalValue">Result Value (Z)</label>
+                            <input type="number" id="totalValue" placeholder="Enter result" step="0.01" required>
+                        </div>
+                    </div>
+                `;
+            } else {
+                html = `
+                    <div class="input-group">
+                        <div class="form-group">
+                            <label for="percentValue">Original Value</label>
+                            <input type="number" id="percentValue" placeholder="Enter original value" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="totalValue">New Value</label>
+                            <input type="number" id="totalValue" placeholder="Enter new value" step="0.01" required>
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById('percentageInputs').innerHTML = html;
+        });
+
+        document.getElementById('percentageForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const mode = document.getElementById('percentageType').value;
+            const value1 = parseFloat(document.getElementById('percentValue').value);
+            const value2 = parseFloat(document.getElementById('totalValue').value);
+
+            let result = 0, explanation = '';
+            if (mode === 'findPercent') {
+                result = (value1 / 100) * value2;
+                explanation = `${value1}% of ${value2} = ${result.toFixed(2)}`;
+            } else if (mode === 'findNumber') {
+                result = (value2 / value1) * 100;
+                explanation = `If ${value1}% = ${value2}, then 100% = ${result.toFixed(2)}`;
+            } else {
+                const change = value2 - value1;
+                result = (change / value1) * 100;
+                const changeType = result > 0 ? 'increase' : 'decrease';
+                explanation = `${value1} to ${value2} is a ${Math.abs(result).toFixed(2)}% ${changeType}`;
+            }
+
+            addToHistory('Percentage Calculator', `${result.toFixed(2)}`);
+
+            document.getElementById('percentageResult').innerHTML = `
+                <div class="result-box">
+                    <div class="result-label">Result</div>
+                    <div class="result-value">${result.toFixed(2)}</div>
+                    <div class="result-unit">${explanation}</div>
+                    <button class="copy-result-btn" onclick="copyToClipboard('${result.toFixed(2)}')">Copy Result</button>
+                </div>
+            `;
+        });
+
+        // ===================== GST Calculator =====================
+        document.getElementById('gstMode').addEventListener('change', function() {
+            const label = document.querySelector('label[for="basePrice"]');
+            label.textContent = this.value === 'addGst' ? 'Base Price (PKR)' : 'Final Price (PKR)';
+        });
+
+        document.getElementById('gstForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const mode = document.getElementById('gstMode').value;
+            const price = parseFloat(document.getElementById('basePrice').value);
+            const rate = parseFloat(document.getElementById('gstRate').value);
+
+            let gstAmount, finalPrice, basePrice;
+            if (mode === 'addGst') {
+                basePrice = price;
+                gstAmount = (price * rate) / 100;
+                finalPrice = price + gstAmount;
+            } else {
+                finalPrice = price;
+                gstAmount = (price * rate) / (100 + rate);
+                basePrice = price - gstAmount;
+            }
+
+            const result = `GST: PKR ${gstAmount.toFixed(2)}, Total: PKR ${finalPrice.toFixed(2)}`;
+            addToHistory('GST/Tax Calculator', result);
+
+            document.getElementById('gstResult').innerHTML = `
+                <div class="result-box">
+                    <div style="text-align: left;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                            <span>Base Price:</span>
+                            <strong style="color: var(--accent-blue);">PKR ${basePrice.toFixed(2)}</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                            <span>GST (${rate}%):</span>
+                            <strong style="color: var(--warning-orange);">PKR ${gstAmount.toFixed(2)}</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid rgba(0, 102, 204, 0.3);">
+                            <span style="font-weight: 700;">Total:</span>
+                            <strong style="color: var(--success-green); font-size: 1.25rem;">PKR ${finalPrice.toFixed(2)}</strong>
+                        </div>
+                    </div>
+                    <button class="copy-result-btn" onclick="copyToClipboard('${result}')">Copy Result</button>
+                </div>
+            `;
+        });
+
+        // ===================== EMI Calculator =====================
+        document.getElementById('emiForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const principal = parseFloat(document.getElementById('loanAmount').value);
+            const ratePerMonth = parseFloat(document.getElementById('interestRate').value) / 12 / 100;
+            const months = parseInt(document.getElementById('loanTerm').value);
+
+            const emi = (principal * ratePerMonth * Math.pow(1 + ratePerMonth, months)) / (Math.pow(1 + ratePerMonth, months) - 1);
+            const totalAmount = emi * months;
+            const totalInterest = totalAmount - principal;
+
+            const result = `EMI: PKR ${emi.toFixed(2)}/month, Total Interest: PKR ${totalInterest.toFixed(2)}`;
+            addToHistory('EMI Calculator', result);
+
+            document.getElementById('emiResult').innerHTML = `
+                <div class="result-box">
+                    <div class="result-label">Monthly EMI</div>
+                    <div class="result-value" style="color: var(--success-green);">PKR ${emi.toFixed(2)}</div>
+                    <div style="text-align: left; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(0, 102, 204, 0.3);">
+                        <div style="margin-bottom: 0.5rem;"><strong>Loan Amount:</strong> PKR ${principal.toFixed(2)}</div>
+                        <div style="margin-bottom: 0.5rem;"><strong>Total Interest:</strong> PKR ${totalInterest.toFixed(2)}</div>
+                        <div><strong>Total Amount:</strong> PKR ${totalAmount.toFixed(2)}</div>
+                    </div>
+                    <button class="copy-result-btn" onclick="copyToClipboard('${result}')">Copy Result</button>
+                </div>
+            `;
+        });
+
+        // ===================== Profit Calculator =====================
+        document.getElementById('profitForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const costPrice = parseFloat(document.getElementById('costPrice').value);
+            const sellingPrice = parseFloat(document.getElementById('sellingPrice').value);
+            const profit = sellingPrice - costPrice;
+            const profitPercent = (profit / costPrice) * 100;
+
+            const result = `Profit: PKR ${profit.toFixed(2)} (${profitPercent.toFixed(2)}%)`;
+            addToHistory('Profit/Markup Calculator', result);
+
+            const type = profit > 0 ? 'Profit' : 'Loss';
+            const typeColor = profit > 0 ? 'var(--success-green)' : 'var(--danger-red)';
+
+            document.getElementById('profitResult').innerHTML = `
+                <div class="result-box">
+                    <div class="result-label">${type}</div>
+                    <div class="result-value" style="color: ${typeColor};">PKR ${Math.abs(profit).toFixed(2)}</div>
+                    <div class="result-unit">${profitPercent.toFixed(2)}% ${type.toLowerCase()}</div>
+                    <div style="text-align: left; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(0, 102, 204, 0.3);">
+                        <div style="margin-bottom: 0.5rem;"><strong>Cost Price:</strong> PKR ${costPrice.toFixed(2)}</div>
+                        <div><strong>Selling Price:</strong> PKR ${sellingPrice.toFixed(2)}</div>
+                    </div>
+                    <button class="copy-result-btn" onclick="copyToClipboard('${result}')">Copy Result</button>
+                </div>
+            `;
+        });
+
+        // ===================== Time Calculator =====================
+        document.getElementById('timeForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const mode = document.getElementById('timeMode').value;
+            const h1 = parseInt(document.getElementById('hours1').value) || 0;
+            const m1 = parseInt(document.getElementById('minutes1').value) || 0;
+            const h2 = parseInt(document.getElementById('hours2').value) || 0;
+            const m2 = parseInt(document.getElementById('minutes2').value) || 0;
+
+            let totalMinutes = 0, explanation = '';
+
+            if (mode === 'add') {
+                totalMinutes = (h1 * 60 + m1) + (h2 * 60 + m2);
+                explanation = `${h1}:${String(m1).padStart(2, '0')} + ${h2}:${String(m2).padStart(2, '0')}`;
+            } else if (mode === 'subtract') {
+                totalMinutes = Math.abs((h1 * 60 + m1) - (h2 * 60 + m2));
+                explanation = `|${h1}:${String(m1).padStart(2, '0')} - ${h2}:${String(m2).padStart(2, '0')}|`;
+            } else {
+                totalMinutes = Math.abs((h1 * 60 + m1) - (h2 * 60 + m2));
+                explanation = `Difference between ${h1}:${String(m1).padStart(2, '0')} and ${h2}:${String(m2).padStart(2, '0')}`;
+            }
+
+            const resultHours = Math.floor(totalMinutes / 60);
+            const resultMinutes = totalMinutes % 60;
+            const result = `${resultHours}h ${resultMinutes}m`;
+
+            addToHistory('Time Calculator', result);
+
+            document.getElementById('timeResult').innerHTML = `
+                <div class="result-box">
+                    <div class="result-label">Result</div>
+                    <div class="result-value">${resultHours}h ${resultMinutes}m</div>
+                    <div class="result-unit">Total Minutes: ${totalMinutes}</div>
+                    <div class="result-unit">${explanation}</div>
+                    <button class="copy-result-btn" onclick="copyToClipboard('${result}')">Copy Result</button>
+                </div>
+            `;
+        });
+
+        // ===================== Utility Functions =====================
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text);
+            showToast('Copied to clipboard!');
+        }
+    </script>
+</body>
+</html>
